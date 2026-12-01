@@ -8940,3 +8940,127 @@ Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/11/2026-
 [2026-11-27 17:06:12] pushed 2026-11-27 -> https://github.com/programmingMohit/work-logs/blob/main/2026/11/2026-11-27.md
 [2026-11-27 23:50:04] skip: 2026-11-27 already logged
 [2026-11-30 09:15:09] calendar-check: ok
+
+Gathering today's activity (2026-11-30)...
+  Git commits:    0
+  GitHub events:  15
+  Calendar events:5
+  Claude sessions:8
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-11-30
+
+> +0 / -0 lines
+
+### Summary
+Most of the day went into `audit-lite` reliability fixes, with PR activity across 13 PRs. These cover upload and session-refresh handling, submission status, and inventory schedule bugs (Fizzy 3523, 3541, 3549, 3550, 3563, 3564). Conflicts on #2342 and #2345 were resolved with merges after #2341 and #2344 landed on master. Beyond that: a "view whole conversation" feature for the `assist-web` admin monitor, a fourth phone set up in lab-blr with Pokémon names added to testlab, and two production DB alerts looked into.
+
+### Tasks & Changes
+
+#### Upload & submission reliability (session refresh, user-switch discards, send status)
+- **Repo:** `audit-lite` · branch: `fix/3550-park-transient-session-refresh`
+- **What was done:** When the session refresh fails for a moment, uploads now wait (are "parked") instead of failing. After the conflict with #2341 (Fizzy 3548), the `login_refresh_deferred` telemetry and recovery marker were kept, and master's error message, which now includes the HTTP status, was taken. A report's upload discarded on a user switch now stays visible, so the report can still be sent without it. The app now checks with the server before showing "Not Being Sent", and the tray is cleared on logout. #2342 was made mergeable by merging master in (no rebase, no force-push); it still needs checks and a review.
+- **Commits:**
+  - `470b5c74` — *(pushed to `fix/3550-park-transient-session-refresh`; no commit message in the activity data)*
+- **PR:** [#2342 — fix(upload): park uploads when the session refresh fails for a moment (Fizzy 3550)](https://github.com/Nimbly-Technologies/audit-lite/pull/2342)
+- **PR:** [#2343 — fix(upload): keep a user-switch discard visible so the report can be sent without it (Fizzy #3563)](https://github.com/Nimbly-Technologies/audit-lite/pull/2343)
+- **PR:** [#2332 — fix(submission): ask the server before saying "Not Being Sent", clear the tray on logout (Fizzy 3564)](https://github.com/Nimbly-Technologies/audit-lite/pull/2332)
+- **Tickets:** [FZ-3550](https://app.fizzy.do/6118580/cards/3550) · [FZ-3563](https://app.fizzy.do/6118580/cards/3563) · [FZ-3564](https://app.fizzy.do/6118580/cards/3564)
+
+#### Inventory schedule fixes & changed-schedule handling
+- **Repo:** `audit-lite` · branch: `feat/3541-schedule-sku-change-banner`
+- **What was done:** Fixed a crash on a SKU added to the schedule the same day (#2344, squash-merged). Added a choice for the auditor on whether a changed schedule should update the open audit (#2345). Overdue weekly and monthly schedules no longer show a Continue button that does nothing. #2345 conflicts were resolved with merge commit `cef426e40`. In `_layout.tsx`, master's version was taken, since it already had the `ExpoRouterErrorBoundary`/`useNavigationContainerRef` import fix from #2344. The #2345 diff is down to 35 files and is waiting on review.
+- **Commits:**
+  - `cef426e40` — *(merge of `master` into `feat/3541-schedule-sku-change-banner`; no commit message in the activity data)*
+- **PR:** [#2344 — fix(inventory): stop the crash on a SKU added to the schedule today (Fizzy #3541)](https://github.com/Nimbly-Technologies/audit-lite/pull/2344)
+- **PR:** [#2345 — feat(inventory): let the auditor choose whether a changed schedule updates the open audit (Fizzy #3541)](https://github.com/Nimbly-Technologies/audit-lite/pull/2345)
+- **PR:** [#2327 — fix(inventory): overdue weekly/monthly schedules no longer offer a dead Continue (3523)](https://github.com/Nimbly-Technologies/audit-lite/pull/2327)
+- **Tickets:** [FZ-3541](https://app.fizzy.do/6118580/cards/3541) · [FZ-3523](https://app.fizzy.do/6118580/cards/3523)
+
+#### Questionnaire double-submit message
+- **Repo:** `audit-lite` · branch: n/a
+- **What was done:** A second Submit now says the report was already submitted, instead of showing the misleading "Report has no data" error.
+- **PR:** [#2331 — fix(questionnaire): say already submitted instead of 'Report has no data' on a second Submit (Fizzy 3549)](https://github.com/Nimbly-Technologies/audit-lite/pull/2331)
+- **Tickets:** [FZ-3549](https://app.fizzy.do/6118580/cards/3549)
+
+#### Camera/mic permission recovery
+- **Repo:** `audit-lite` · branch: n/a
+- **What was done:** When camera or mic permission is denied, the app now offers an "Open Settings" option, so users aren't stuck.
+- **PR:** [#2325 — fix(camera): offer Open Settings when camera or mic permission is denied](https://github.com/Nimbly-Technologies/audit-lite/pull/2325)
+
+#### Schedule card accessibility
+- **Repo:** `audit-lite` · branch: n/a
+- **What was done:** The schedule card now has a stable accessibility label, for screen readers and E2E selectors.
+- **PR:** [#2326 — fix(schedule): give the schedule card a stable accessibility label](https://github.com/Nimbly-Technologies/audit-lite/pull/2326)
+
+#### Dev tools & API mocks
+- **Repo:** `audit-lite` · branch: n/a
+- **What was done:** Mock network-error variants now reject the way a real dropped connection does. The API mocks sheet's contents are now unmounted while the sheet is closed.
+- **PR:** [#2270 — fix: make mock network error variants reject like a real dropped connection](https://github.com/Nimbly-Technologies/audit-lite/pull/2270)
+- **PR:** [#2346 — fix(dev-tools): unmount the API mocks sheet contents while it is closed](https://github.com/Nimbly-Technologies/audit-lite/pull/2346)
+
+#### Admin monitor: view whole conversation
+- **Repo:** `assist-web` · branch: n/a
+- **What was done:** Added `?conversation=<id>` to `app/api/admin/monitor/route.ts`. Each monitor row now has a "View conversation" link that shows every question and answer in that chat, oldest first. The need came up while reviewing a CS chat (see Investigation). Review asked for changes, and a subagent was set to iterate on them until the AI reviewer approves.
+- **PR:** [#28 — feat: view a whole conversation from the admin monitor](https://github.com/Nimbly-Technologies/assist-web/pull/28)
+
+#### Testlab: named lab-blr phones
+- **Repo:** `claude-skills` · branch: n/a
+- **What was done:** A new Samsung on the lab-blr powered hub was set up as a lab phone (USB debugging authorised, Wi-Fi configured). The lab-blr phones now have Pokémon names (Pikachu, Ditto, Snorlax, Eevee). Testlab accepts the names in place of serials and shows each phone as `Name (Model)`. Updated `docs/device-test-lab/README.md`, the "Lab phones" section of the Nimbly `CLAUDE.md`, and `docs/guides/lab-blr-CLAUDE.md` to match.
+- **PR:** [#97 — feat(testlab): name the lab-blr phones (Pikachu, Ditto, Snorlax, Eevee) and accept names as serial aliases](https://github.com/Nimbly-Technologies/claude-skills/pull/97)
+- **PR:** [#98 — feat(testlab): show phones as Name (Model)](https://github.com/Nimbly-Technologies/claude-skills/pull/98)
+
+### Meetings
+- **Weekly Check-in** — 01:30 PM–01:55 PM (25 min)
+- **Fireside chat with Mohit** — 04:30 PM–05:00 PM (30 min)
+- *On leave:* Ben Sarmiento, Krisnata Panji, Siddharth Vijay Sai
+
+### Investigation & Research
+
+#### Production DB instance state after alert (Discord thread)
+- **Repo:** `Nimbly` (infra)
+- **Question:** What caused the database alert in the Discord thread, and what do the instance state and failover events show?
+- **Outcome:** The instance recovered at 07:19:53 UTC. The database is Supabase project `ejrajypmjjgejdwhrkuo` (ap-southeast-1), not GCP. There is no Cloud SQL, AlloyDB or Postgres VM, so there's no GCP failover history to pull. It's the same database as the 11-12 incident, shared with `mongo-postgress-sync-jobs` and go-app. Nimbly has no Supabase management token, so failover history and Postgres logs can't be read. **The root cause is still unconfirmed.**
+- **Time:** 12:16–12:51
+
+#### 08:36 UTC write-failure alert vs null-byte bug
+- **Repo:** `Nimbly` (infra)
+- **Question:** Was the 08:36 UTC alert the same null-byte bug Kennard and chooah are fixing?
+- **Outcome:** No, it's a separate bug. The null-byte bug is Postgres error `22P05` (`\u0000` coming from Gemini via `objectDetectionVertexAiProcessor.ts`). It only hits shigeru reports that use image validation. The 08:36 alert was `25006` (`cannot execute INSERT in a read-only transaction`): the database refused all writes for about 40s (08:31:50–08:32:30), so it hit any tenant writing at that moment. Logs for 08:15–08:45 UTC show no null-byte errors.
+- **Time:** 14:08–14:31
+
+#### Fizzy 3468 / 3475 status check
+- **Repo:** `audit-lite`
+- **Question:** Are cards 3468 and 3475 actually done in production?
+- **Outcome:** The 3475 fix is confirmed in production. Every event on the new OTA carries `isEmbeddedLaunch` and `isEmergencyLaunch`: about 2.9M events across Android, iOS and iPadOS, none missing. Internal Android build 1275 exercises the `true` paths (about 2.8k events). Card 3475 was closed with a results comment. Card 3468 was checked and handled after confirmation.
+- **Time:** 13:12–14:05
+
+#### Shigeru CS chat: AI image validation too strict
+- **Repo:** `Nimbly` (docs) / `assist-web`
+- **Question:** Why did AI Image Validation fail images where the customer says the nails were clean? Also, how does the default profile have access to Compass?
+- **Outcome:** Wrote the analysis to `docs/analysis/assist-cs-chat-review-shigeru-ai-image-validation-2026-11-30.md` and exported the full conversation to a temp markdown file. Created a Fizzy card for "option 1" of the Compass access fix. A gap was found: the admin monitor couldn't show a whole conversation, which became `assist-web` PR #28.
+- **Time:** 13:29–16:43
+
+#### lab-blr usage & reservation gate
+- **Repo:** `Nimbly`
+- **Question:** Is anyone using lab-blr, and can phone use without a reservation be blocked?
+- **Outcome:** Checked lab-blr usage several times. Edited `scripts/lab/board/reserve-gate.sh` so it throws an error when a user (Samir) uses a phone without making a reservation. This change isn't in any commit yet.
+- **Time:** 11:21–16:30
+
+### Notes
+- **#2342 and #2345:** both are mergeable but blocked on checks or review.
+- **`assist-web` #28:** a subagent is still working through the review changes until the AI reviewer approves.
+- **`reserve-gate.sh`:** the edit and the lab doc changes in the `Nimbly` repo still need to be committed.
+- **Labeller ([FZ-3470](https://app.fizzy.do/6118580/cards/3470)):** the rule changes raised the share of calls that get a real label to 60.8%, up from 55.6% on `master` (3001 calls). They're committed locally but not pushed, and int is unchanged.
+- **Supabase:** the root cause of the DB recovery event is still open. A management token is needed to read failover history and Postgres logs.
+- **T-shirt mockup:** the heading at `docs/mockups/nimbly-ai-tshirt/index.html` still says "Six directions…" and should be changed to say S2a-1 was chosen.
+
+The activity data had no commits and no branch info, so lines are +0/-0. `470b5c74` and `cef426e40` come from a push event and a Claude session and have no commit messages. Branches are marked n/a where they weren't known.
+────────────────────────────────────────────────────────────────
+Generating month rollup... done.
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/11/2026-11-30.md
+[2026-11-30 17:03:13] pushed 2026-11-30 -> https://github.com/programmingMohit/work-logs/blob/main/2026/11/2026-11-30.md
+[2026-11-30 23:57:36] skip: 2026-11-30 already logged
+[2026-12-01 09:15:30] calendar-check: ok
