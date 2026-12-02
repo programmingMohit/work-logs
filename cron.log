@@ -9064,3 +9064,103 @@ Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/11/2026-
 [2026-11-30 17:03:13] pushed 2026-11-30 -> https://github.com/programmingMohit/work-logs/blob/main/2026/11/2026-11-30.md
 [2026-11-30 23:57:36] skip: 2026-11-30 already logged
 [2026-12-01 09:15:30] calendar-check: ok
+
+Gathering today's activity (2026-12-01)...
+  Git commits:    0
+  GitHub events:  7
+  Calendar events:4
+  Claude sessions:6
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-12-01
+
+> +0 / -0 lines
+
+### Summary
+Shipped fixes and features in four repos. QA regression tests for department and site edits now pass, assist-web chat shows an in-chat Connect/Reconnect button for connectors that aren't connected, site schedules in audit-admin can be saved one at a time, and the assist-web monitor supports longer and custom date ranges. Other time went to unblocking device-lab smoke tests, looking into stuck mobile report submissions, and challenging the plan to run the Pulse HMM model on store routers.
+
+### Tasks & Changes
+
+#### Deterministic navigation back to list in department/site edit regression tests
+- **Repo:** `qa` · branch: `fix/dept-edit-nav-back`
+- **What was done:** Looked into a flaky regression failure reported on Discord. The edit tests relied on the model clicking "Departments" in the sidebar to get back to the list, so they now navigate back directly instead. Opened a Fizzy card, raised the PR and merged it. Verification run [46578497847](https://github.com/Nimbly-Technologies/qa/actions/runs/46578497847) on `87afa3e` passed 42/42, and `create_department_edit_activate` and `create_site_edit_activate` both passed on the first attempt.
+- **Commits:**
+  - `03e89443` — (pushed to `fix/dept-edit-nav-back`; commit message not captured)
+- **PR:** [#197 — fix: deterministic nav back to list in department/site edit regression tests](https://github.com/Nimbly-Technologies/qa/pull/197)
+
+#### In-chat Connect/Reconnect button for connectors that aren't connected
+- **Repo:** `assist-web` · branch: not recorded
+- **What was done:** A user was told to connect HubSpot but had no quick way to do it from the chat. Chat now shows a Connect/Reconnect button right in the conversation when a connector isn't connected. A follow-up fix makes the button also appear when Hermes wraps the connector error.
+- **Commits:** none captured
+- **PR:** [#30 — feat: Connect/Reconnect button in chat when a connector isn't connected](https://github.com/Nimbly-Technologies/assist-web/pull/30)
+- **PR:** [#31 — fix: show the Connect button for connector errors wrapped by Hermes](https://github.com/Nimbly-Technologies/assist-web/pull/31)
+
+#### CS agent points users to the in-chat Connect button
+- **Repo:** `claude-skills` · branch: not recorded
+- **What was done:** Updated the CS agent's guidance so it sends users to the new in-chat Connect button instead of Settings.
+- **Commits:** none captured
+- **PR:** [#99 — fix: CS agent points to the in-chat Connect button instead of Settings](https://github.com/Nimbly-Technologies/claude-skills/pull/99)
+
+#### Save a single site schedule; explain no-team errors
+- **Repo:** `audit-admin` · branch: not recorded
+- **What was done:** Fix for a Primer site-schedule issue reported on Discord. Save now stores only the current schedule, and batch-saving is a separate action. Errors about missing teams now explain what is wrong. Changed the `siteSchedule` reducer, the saga and `unsavedSchedules`, and added tests for each. Iterated on the PR until the AI reviewer approved it, then merged and deployed it and sent a Discord update.
+- **Commits:** none captured
+- **PR:** [#3282 — fix(site-schedule): save a single schedule and explain no-team errors](https://github.com/Nimbly-Technologies/audit-admin/pull/3282)
+- **Tickets:** [FZ-3626](https://app.fizzy.do/6118580/cards/3626)
+
+#### Monitor: ranges past 7 days, custom range, show more rows
+- **Repo:** `assist-web` · branch: not recorded
+- **What was done:** The admin monitor now supports ranges longer than 7 days and custom date ranges, and can show more rows. Changes are in `lib/monitor-export.ts` and `app/api/admin/monitor/route.ts`.
+- **Commits:** none captured
+- **PR:** [#32 — feat: monitor ranges past 7 days, custom range, show more rows](https://github.com/Nimbly-Technologies/assist-web/pull/32)
+
+### Meetings
+- **AI Team DSM**: 12:00 PM–12:30 PM (30 min)
+- **Architecture Planning & Discussion**: 01:00 PM–02:10 PM (70 min)
+- *All day:* Ben Sarmiento on leave · Siddharth Vijay Sai on leave
+
+### Investigation & Research
+
+#### Device test lab: Hermes release smoke test blocked
+- **Repo:** `device-test-lab`
+- **Question:** Why were Hermes's release smoke tests failing on the lab devices, and can app testing run while the phone traffic goes through the proxy?
+- **Outcome:** On Pikachu (09:51) the network was fine and the Multiple Device Login popup was the blocker. On Ditto (10:07) Android had no network at all, so the app went offline before it ever tried the proxy. Set up gnirehtet so tests can run with the proxy. Unblocked both devices and replied in the Discord thread. Wrote up the day, including all 17 testlab reservations, in `docs/device-test-lab/logs/2026-12-01.md` and updated the README index.
+- **Time:** 09:46–11:08
+
+#### Smoke-test account, Compass playbook, card progress, monitor translation plan
+- **Repo:** `api-vertex-ai`
+- **Question:** Which account does the release-engineer bot use for smoke tests? Are Fizzy cards 3496 and 3614 still valid, and how much is done? How should the monitor show translations of non-English chats?
+- **Outcome:**
+  - **Card 3496:** corrected the card body. The `compass-documentation-platform.md` playbook rewrite now points at the mount path with an `rg` recipe over `content/` and drops the stale runner paths. Added an `rg` install step.
+  - **Card 3614:** made every change that doesn't need a restart and posted a progress comment on the card. Set a Todoist reminder for the after-hours restart work.
+  - **Translation plan:** went with option 1, delegated to the Babel agent:
+    - `api-vertex-ai`: the translation endpoint also accepts an API key that works only for translation. The login path is unchanged, and the feature is off when no key is set.
+    - `assist-web`: the monitor auto-translates non-English questions and answers, with a "See original" / "See translation" toggle. The controls stay hidden until the two env vars are set.
+- **Time:** 10:08–16:59
+
+#### Stuck mobile report submissions (Fizzy card 1776)
+- **Repo:** `Nimbly`
+- **Question:** What counts as a failure on PostHog dashboard 28, what is the "rejected" count, and why can't a field user submit their reports?
+- **Outcome:** Traced the user's session through GCP API logs. Both reports (VMD `…5941` and CDM `…7192467`) are still drafts. The CDM submission screen was stuck on "uploading" for about 98 minutes, and the phone stayed on store Wi-Fi the whole time. Checked Wi-Fi against mobile data, posted guidance in the Discord thread, and fact-checked a later reply in that thread. A third report (`…235952`) was being filled in as of 19:12 MYT.
+- **Time:** 14:17–16:43
+
+#### Pulse: should the HMM model run on the router?
+- **Repo:** `Nimbly`
+- **Question:** The Pulse handoff says pulse-api can now push a store's HMM model to its router. Should the model actually run on the router?
+- **Outcome:** Proposed an alternative: the router only collects probe data, hashes sensitive fields such as MAC addresses, and uploads to the cloud. HMM counting and line-rule totals both happen in the cloud, which also serves research and model training. Compared it with card 3589 in a table and logged it on Fizzy. The main risk found is buffering. RAM-only storage with a ~4 MB cap holds about 5 days at PIM but under a day at a store ten times busier, and a reboot loses anything not yet sent. Also found why `aws-mcp` isn't working: the AWS SSO token has expired and the MCP config passes no `--profile`.
+- **Time:** 15:11–16:56
+
+### Notes
+- **Babel PRs pending:** one in `api-vertex-ai` (translation API key) and one in `assist-web` (monitor auto-translate). The API key and env vars still need to be provisioned.
+- **Card 3614:** the restart-dependent changes are scheduled for after hours (Todoist reminder set).
+- **AWS access:** run `aws sso login --sso-session nimbly`, then re-add `aws-mcp` with `--profile echo-vision-admin`.
+- **Field submission issue (card 1776):** keep watching the user's draft reports. The CDM upload may need a retry on mobile data.
+- **Pulse:** the cloud-processing proposal needs a buffering or persistence answer before it moves forward.
+- **Data gaps:** commits and `repoStats` were empty, so the line counts and branch names (except `qa`) are not recorded. #197 and #3282 are merged, and #3282 is deployed. The merge status of #30, #31, #32 and #99 isn't in the data.
+────────────────────────────────────────────────────────────────
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-01.md
+[2026-12-01 17:01:30] pushed 2026-12-01 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-01.md
+[2026-12-01 23:50:00] skip: 2026-12-01 already logged
+[2026-12-02 09:20:08] calendar-check: ok
