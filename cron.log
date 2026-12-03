@@ -9164,3 +9164,82 @@ Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-
 [2026-12-01 17:01:30] pushed 2026-12-01 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-01.md
 [2026-12-01 23:50:00] skip: 2026-12-01 already logged
 [2026-12-02 09:20:08] calendar-check: ok
+
+Gathering today's activity (2026-12-02)...
+  Git commits:    0
+  GitHub events:  3
+  Calendar events:6
+  Claude sessions:7
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-12-02
+
+> +0 / -0 lines
+
+### Summary
+Shipped a fix for the audit-lite Repository screen crash when searching Shared with Me, Recent or Trash (PR #2363), tested it on a lab phone through an OTA build, and wrote a KB doc on the QA. Reviewed the Pulse raw-stream consent PR in `ai`. The rest of the day went to production investigations: unsent site reports, a gallery DLQ incident traced to a Supavisor pool stall, scoping the Pulse router watchdog, and fixing HelloClaw/KB bot access.
+
+### Tasks & Changes
+
+#### Fix Repository search crash (Shared with Me / Recent / Trash)
+- **Repo:** `audit-lite` · branch: `fix/repository-search-section-crash`
+- **What was done:** The crash happened because the backend returns the file list in two different shapes. The controller in `repository.controller.ts` takes one path when there is search text and another when there isn't, and only one of them groups files by date. The client couldn't handle the ungrouped shape, so search crashed in those sections. Opened a PR with the fix and pushed it as an OTA to `sanity-core-mohit`. Tested it on a lab phone in lab-blr, keeping logs, screencaps and videos, then wrote a KB doc (`docs/qa/fizzy-3648-repo-search/kb-doc.md`). Posted progress and the KB link on Fizzy card #3648.
+- **Commits:**
+  - `56fb642d` — *(pushed to branch; the activity data has no commit message)*
+- **PR:** [#2363 — fix(repository): stop the crash when searching Shared with Me, Recent or Trash](https://github.com/Nimbly-Technologies/audit-lite/pull/2363)
+
+#### Review: Pulse raw stream consent and retention
+- **Repo:** `ai`
+- **What was done:** Reviewed the PR that records consent for the Pulse raw stream and sets 30-day retention.
+- **PR:** [#1674 — chore(pulse): record raw stream consent, 30-day retention (#3627)](https://github.com/Nimbly-Technologies/ai/pull/1674)
+
+### Meetings
+- **AI Team DSM**: 12:00 PM–12:30 PM (30 min)
+- **Pulse PoC Estimation Number**: 02:00 PM–02:30 PM (30 min)
+- **KFC Meeting**: 02:30 PM–03:30 PM (60 min)
+- **AI Agent Evolution Sync**: 03:30 PM–03:55 PM (25 min)
+
+### Investigation & Research
+
+#### Site reports not submitting (Fizzy card 1776)
+- **Repo:** `Nimbly`
+- **Question:** Has the affected site sent any reports since the issue was raised, and is this only bad Wi-Fi or also a bug in the app?
+- **Outcome:** All photos for the VMD and CDM reports reached storage at 16:54 MYT, but both reports are still drafts. When the phone came back online at 18:00 MYT it only edited the Ad Hoc report and never sent VMD or CDM. The "force submit dropped unresolved attachments" warning fired 7 times before today with no submit after any of them, and twice more in the late events at 16:54, yet no photo was lost. That looks like a bug in the app, separate from the Wi-Fi. Opened 3 cards on the Bugs board, assigned to me, and added the new evidence to [#3660](https://app.fizzy.do/6118580/cards/3660/comments/03hccvo58frjc9l4re4vnfdwb) and [#3662](https://app.fizzy.do/6118580/cards/3662/comments/03hccvo9ssled0znqruewq75n). The #3662 comment asks for the fix to log a report ID and an op ID.
+- **Time:** 11:16–15:53
+
+#### Gallery DLQ incident / Supavisor pool stall
+- **Repo:** `repos`
+- **Question:** Why did reports fail at gallery creation, and did any of them end up in the DLQ?
+- **Outcome:** One `api-attachment-gallery` instance froze for about 60s. Reportgen's 5s gallery timeout fired and its retries ran out, so 7 `gallery_creation` legs went to the DLQ. There have been no `REPORT_DLQ_WRITE` entries since 07:23:18. The root cause points to a stall in the Supavisor connection pool. Wrote it up in `docs/analysis/gallery-dlq-supavisor-pool-stall-2026-12-02.md`, with the resume command on the first line. Started setting up a read-only Supabase MCP for all 3 projects, but authorization is blocked until an org owner or admin approves the app.
+- **Time:** 12:58–15:49
+
+#### Pulse router data-flow watchdog
+- **Repo:** `terraform`
+- **Question:** What can be built today to alert when a router is down or offline, or when it stops sending data, and does that need firmware changes?
+- **Outcome:** Scoped a watchdog with both web and alert channels. It needs no firmware change: the work is in pulse-api, the watchdog on the dev box, and Terraform. Two follow-ups would need firmware: telling "down" from "offline" in real time, and reporting why the counter stopped plus queue depth through a new `device` field. Opened a card with an ETA on the AI Pulse board, assigned to me.
+- **Time:** 11:22–12:14
+
+#### HelloClaw web session access and KB bot sign-in
+- **Repo:** `api-vertex-ai`
+- **Question:** Why does web session `web_mx5t2nni_342d4fdd8526` still have no Compass access, and how can the release bot read KB?
+- **Outcome:** Checked the remaining steps against the todo comment on Fizzy card [#3614](https://app.fizzy.do/6118580/cards/3614), updated the card's comments, and saved the details in a detailed Todoist reminder for later. KB only allows Google sign-in, so the bot needs a dedicated Google Workspace account (e.g. `release-bot@hellonimbly.com`). That account has to sign in to KB once, and then a KB admin sets it to Viewer. I'm not a KB admin, so I can't do that step myself.
+- **Time:** 13:00–15:49
+
+#### Notion access for the Discord bot
+- **Repo:** `Nimbly`
+- **Question:** Can the bot read a Notion subpage, and why does it need a connection added?
+- **Outcome:** The bot uses a Notion internal integration token, which sees nothing by default. It only sees pages shared with the Nimblee integration and the pages under them. The page or a parent page has to be connected to the integration. Claude's own Notion tool works differently because it signs in through OAuth as me.
+- **Time:** 11:03–11:08
+
+### Notes
+- **PR #2363** is open and needs review. The Release Sanity run on master failed (runs 46829868533 and 46830247237), but not because of our code: the npm registry hadn't finished publishing `electron-to-chromium@1.5.497`. Re-run it once the package is available.
+- **Blocked:** the Supabase MCP needs an org owner or admin to approve it. The KB bot account needs a mailbox from Google Workspace admin and the Viewer role from a KB admin.
+- **Next:** trace the force-submit path in audit-lite for #3662. Start the Pulse watchdog against the ETA on its card.
+- Ben Sarmiento and Siddharth Vijay Sai were on leave.
+────────────────────────────────────────────────────────────────
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-02.md
+[2026-12-02 17:01:22] pushed 2026-12-02 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-02.md
+[2026-12-02 23:50:00] skip: 2026-12-02 already logged
+[2026-12-03 09:15:08] calendar-check: ok
