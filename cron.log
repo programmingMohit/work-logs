@@ -9341,3 +9341,74 @@ Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-
 [2026-12-03 17:01:32] pushed 2026-12-03 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-03.md
 [2026-12-03 23:50:05] skip: 2026-12-03 already logged
 [2026-12-04 09:15:10] calendar-check: ok
+
+Gathering today's activity (2026-12-04)...
+  Git commits:    0
+  GitHub events:  3
+  Calendar events:4
+  Claude sessions:6
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-12-04
+
+> +0 / -0 lines
+
+### Summary
+Focused on Pulse alerting improvements (4xx alarm filtering, data-loss one-time alerts, and CloudWatch allowance re-alerting), investigated and QA'd the audit-lite schedule-not-found hotfix, and continued Pulse sequence-continuity research and Jio STB Stage 2 exploration.
+
+### Tasks & Changes
+
+#### Pulse: filter 4xx alarm to router uploads only
+- **Repo:** `ai` · branch: `HEAD`
+- **What was done:** Scoped the Pulse 4xx CloudWatch alarm to count only refused requests to router upload endpoints, preventing false alarms from internet scanners.
+- **PR:** [#1731 — fix(pulse): count only router upload 4xx in the 4xx alarm](https://github.com/Nimbly-Technologies/ai/pull/1731)
+- **Tickets:** [FZ-3679](https://app.fizzy.do/6118580/cards/3679)
+
+#### Pulse: one-time data_lost alert per missing stretch
+- **Repo:** `ai` · branch: `HEAD`
+- **What was done:** Changed the `data_lost` alert to fire once per missing data stretch instead of repeating, reducing noise in the alerts channel.
+- **PR:** [#1737 — feat(pulse): data_lost as a one-time alert per missing stretch](https://github.com/Nimbly-Technologies/ai/pull/1737)
+
+#### Cloudy: re-alert when raised allowance is consumed
+- **Repo:** `sre` · branch: `HEAD`
+- **What was done:** Fixed the allowance quota alert so it fires again when a raised limit is fully used up, instead of being silenced by the first week's state file.
+- **PR:** [#94 — fix(cloudy): post the allowance alert again when a raised limit is used up](https://github.com/Nimbly-Technologies/sre/pull/94)
+
+### Meetings
+- **AI Team DSM** — 12:00 PM–12:30 PM (30 min)
+- **HWG KIT — Refreshment Training & Improvement QNR** — 12:30 PM–01:30 PM (60 min)
+- **Weekly Check-out** — 04:00 PM–04:45 PM (45 min)
+
+### Investigation & Research
+
+#### Pulse sequence-number continuity analysis
+- **Repo:** `Nimbly`
+- **Question:** Can sequence-number continuity be applied to raw Pulse batches from 2026-12-03 (IST) to deduplicate or link records across vendor uploads?
+- **Outcome:** Sequence continuity is real but rare — cuts count by under 1%. Built analysis scripts (`seq_link.py`, `timing_signal.py`), wrote up findings, and explored PIM split-key models. Posted ELI5 summary and next steps as comments on the Fizzy card.
+- **Tickets:** [FZ-3664](https://app.fizzy.do/6118580/cards/3664)
+- **Time:** 01:22–14:26
+
+#### Audit-lite hotfix/2.18.0-schedule-not-found QA
+- **Repo:** `Nimbly` (audit-lite)
+- **Question:** Does the schedule-not-found hotfix resolve the regression where tapping a schedule under View By closes with "Schedule not found" after ~1.5 s?
+- **Outcome:** Pulled the hotfix branch, reviewed the diff, identified the regressing PR, cross-referenced against the Release QA checklist on Notion, pushed an OTA to `sanity-core-mohit` for lab testing, and began documenting QA logs. CI failure on the actions run was also investigated.
+- **Time:** 09:19–13:58
+
+#### Jio STB Stage 2 exploration
+- **Repo:** `Nimbly`
+- **Question:** What prep is needed for Stage 2 of the Jio STB PoC, and can we proceed with TR-069/GenieACS provisioning?
+- **Outcome:** STB detected, root access confirmed, began Stage 2 provisioning with GenieACS running for the TR-069 client handshake. Logs written to `docs/logs/jio-stb-stage2-prep-2026-12-04.md`.
+- **Time:** 15:26–17:00
+
+### Notes
+- Pulse HMM / router session (11:12–16:05) created Fizzy cards for follow-up work and investigated fleet router `PLS-KKAN-4S4M` online status and recent data receipt — no code shipped yet.
+- Audit-lite hotfix QA is still in progress on the lab phone; results pending.
+- Weekly token quota was exhausted during the sequence-continuity session (429 at 14:26).
+────────────────────────────────────────────────────────────────
+Generating week rollup... done.
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-04.md
+[2026-12-04 17:02:22] pushed 2026-12-04 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-04.md
+[2026-12-04 23:50:14] skip: 2026-12-04 already logged
+[2026-12-07 09:25:09] calendar-check: ok
