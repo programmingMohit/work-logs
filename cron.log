@@ -9412,3 +9412,113 @@ Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-
 [2026-12-04 17:02:22] pushed 2026-12-04 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-04.md
 [2026-12-04 23:50:14] skip: 2026-12-04 already logged
 [2026-12-07 09:25:09] calendar-check: ok
+
+Gathering today's activity (2026-12-07)...
+  Git commits:    0
+  GitHub events:  8
+  Calendar events:5
+  Claude sessions:9
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-12-07
+
+> +0 / -0 lines
+
+### Summary
+The day went to report-submission reliability in `audit-lite` (four PRs, including Fizzy 3656 and 3661) and to the shared-account Connect card in `assist-web`, where a CI fix (#107) was needed before the deploy could run. The afternoon went to Fizzy card triage, a Jio STB boot-loop investigation, and a plan for a lab fleet monitor (labwatch).
+
+### Tasks & Changes
+
+#### Report submission and upload reliability
+- **Repo:** `audit-lite` · branch: not recorded in activity data
+- **What was done:** Submission now loads the server copy of a report when its draft is gone, blocks a report with a dialog when another device already submitted it, stops upload drain settle timeouts being logged as attachment loss, and keeps Submit again enabled while re-driven uploads are in flight.
+- **Commits:** none in activity data
+- **PR:**
+  - [#2364 — fix(submission): load a report from the server when its draft is gone (Fizzy 3656)](https://github.com/Nimbly-Technologies/audit-lite/pull/2364)
+  - [#2381 — fix(questionnaire): block the report with a dialog when another device submitted it](https://github.com/Nimbly-Technologies/audit-lite/pull/2381)
+  - [#2394 — fix(upload): stop reporting drain settle timeouts as force-submit attachment loss](https://github.com/Nimbly-Technologies/audit-lite/pull/2394)
+  - [#2398 — fix(submission): keep Submit again on while re-driven uploads are in flight (Fizzy #3661)](https://github.com/Nimbly-Technologies/audit-lite/pull/2398)
+- **Tickets:** FZ-3656 · [FZ-3661](https://app.fizzy.do/6118580/cards/3661)
+
+#### Inventory attachment issues dialog
+- **Repo:** `audit-lite` · branch: not recorded in activity data
+- **What was done:** Missing-file reasons now show translated in the attachment issues dialog, and inventory rows no longer look tappable.
+- **Commits:** none in activity data
+- **PR:** [#2382 — fix(inventory): translate missing-file reasons in the attachment issues dialog and stop rows looking tappable](https://github.com/Nimbly-Technologies/audit-lite/pull/2382)
+
+#### Connect card for answers read through the shared company account
+- **Repo:** `assist-web` · branch: not recorded in activity data
+- **What was done:** An answer with no tool calls and no Connect card of its own now shows the card from the answer before it. Answers that made a tool call keep only their own cards, so old cards don't carry over to unrelated answers. Merged to `main`; the playbook wording was applied on int.
+- **Commits:** none in activity data
+- **PR:** [#106 — feat(connectors): Connect card for answers read through the shared company account](https://github.com/Nimbly-Technologies/assist-web/pull/106)
+
+#### CI fix unblocking deploys
+- **Repo:** `assist-web` · branch: not recorded in activity data
+- **What was done:** `revert.test.sh` failed when run as the CI user, so the merge of #106 failed CI and the deploy step never ran. This fixes the test so deploys run again.
+- **Commits:** none in activity data
+- **PR:** [#107 — fix(ci): revert.test.sh fails as the ci user, blocking every deploy](https://github.com/Nimbly-Technologies/assist-web/pull/107)
+
+#### Hermes agents told about the shared-read Connect card
+- **Repo:** `claude-skills` · branch: not recorded in activity data
+- **What was done:** The claw-cs and claw-eng agents were updated to account for the shared-read Connect card from #106.
+- **Commits:** none in activity data
+- **PR:** [#110 — hermes: tell claw-cs and claw-eng about the shared-read Connect card](https://github.com/Nimbly-Technologies/claude-skills/pull/110)
+
+### Meetings
+- **Weekly Check-in:** 01:30 PM–01:55 PM (25 min)
+
+### Investigation & Research
+
+#### Fizzy 3662: force-submit counts and the false Sentry warning
+- **Repo:** `audit-lite`
+- **Question:** Is the force-submit click already logged in PostHog, so can the Sentry warning go? And can file paths be sent to PostHog?
+- **Outcome:** The click is already a PostHog user-behaviour event, so the Sentry warning was removed. The warning's `dropped_local_uris` → `dropped_remote_paths` fields carry file paths. The "app rules ban file paths in analytics" claim had no source, so those fields stay and the code comment was corrected. The fix was prepared in a worktree and a PR was requested, but no PR appears in the activity data.
+- **Time:** 11:31–14:30
+
+#### X88 Pro / Jio STB boot loop (Armbian)
+- **Repo:** `Nimbly`
+- **Question:** Can the Jio STB be recovered and used the same way as the X88 Pro RK3528 box documented on Armbian, and why is it boot-looping?
+- **Outcome:** Recovery path agreed: confirm UART access first, then interrupt the bootloader at step 3 and select `boot_b`. The session also covered what caused the boot loop and what Magisk and the boot chain are.
+- **Time:** 11:39–13:08
+
+#### LambdaTest history in the docs
+- **Repo:** `Nimbly` (Notion)
+- **Question:** Why was LambdaTest dropped?
+- **Outcome:** No Notion page records a decision to drop it. The pages show it was cut back to save money in Dec 2024: the plan went to one web and one app parallel instance. A second app instance was costed at $1,500, later revised to $375/mo for 3 months. The recommendation was to keep the plan and hire a manual QA fresher instead of buying parallel instances.
+- **Time:** 12:09–12:15
+
+#### Fizzy 3660: attachment-blocked bug closed as won't fix
+- **Repo:** `Nimbly`
+- **Question:** Should the attachment-blocked bug on card 3660 get a code fix?
+- **Outcome:** No fix. A retry loop would introduce a new class of infinite-loop bugs, so users can tap Submit again. The card was closed with a comment explaining this.
+- **Time:** 13:13–14:35
+
+#### Fizzy comments not forwarding to Discord (nimblee bot)
+- **Repo:** `nimblee`
+- **Question:** Are Fizzy comments and status updates not reaching Discord because of a bug in the nimblee bot?
+- **Outcome:** The Fizzy webhook was inactive. It was reactivated through the Fizzy API. A card for the bug and fix was created on the Bugs board (3735), a reactivation comment was added, and the card was closed.
+- **Time:** 13:46–14:10
+
+#### Lab fleet monitor (labwatch) plan
+- **Repo:** `pulse` (plan file in `Nimbly/docs/plan/`)
+- **Question:** Does a watchdog exist for lab-blr, is it unreachable, and what would a Pulse-style fleet view for the lab look like?
+- **Outcome:** Plan written to `docs/plan/lab-fleet-watch-plan.md`. Nothing is built or installed. The proposal is "labwatch": a new `claude-skills/services/labwatch/` service with Python stdlib, SQLite, a systemd unit, and Caddy serving on the tailnet at `http://labwatch.dev.skynet.nimbly`. It reads testlab's `labs.json` and posts alerts to a new Discord channel.
+- **Time:** 14:44–16:19
+
+#### Stuck reports ledger check (Fizzy 1776)
+- **Repo:** `posthog`
+- **Question:** Which reports in the stuck-reports ledger were actually submitted in Mongo, and how many of the 18 stuck over 24 hours are backgrounded-and-never-reopened cases?
+- **Outcome:** Four of the 12 ledger reports were submitted. They were removed from `docs/outbox/stuck-reports-ledger.md`, both the table row and the entry section. All 12 were checked against prod Mongo read-only.
+- **Time:** 16:53–17:00
+
+### Notes
+- **Fizzy 3661 lab-blr sanity run (in progress, blocked):** The in-app video camera doesn't record on the Ditto questionnaire (preview stays black), so the run moved to "Arjun's Questionnaire @ Sep22". The sanity test for PR #2398 is still open.
+- **Fizzy 3662 PR unconfirmed:** The session edited files in `/tmp/claude-3662` and wrote `pr-body.md`, but no matching PR is in the activity data. Confirm it was opened.
+- **Confirm #106 is live on int:** #106 was blocked by #107's CI failure. Check that the int deploy picked it up after #107 merged.
+────────────────────────────────────────────────────────────────
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-07.md
+[2026-12-07 17:01:48] pushed 2026-12-07 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-07.md
+[2026-12-07 23:50:04] skip: 2026-12-07 already logged
+[2026-12-08 09:15:08] calendar-check: ok
