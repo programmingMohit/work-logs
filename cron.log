@@ -10753,3 +10753,111 @@ ERROR: unexpected status 401 Unauthorized: Missing bearer or basic authenticatio
 claude: unknown error
 [2026-12-14 23:59:01] FAIL (1): ERROR: unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: https://api.openai.com/v1/responses, cf-ray: a69f4570ec537ec1-MAA, request id: req_1959301833a945c1a867b2573287f8de
 [2026-12-15 09:15:10] calendar-check: ok
+
+Gathering today's activity (2026-12-15)...
+  Git commits:    0
+  GitHub events:  6
+  Calendar events:4
+  Claude sessions:9
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-12-15
+
+> +0 / -0 lines
+
+### Summary
+Most of the day went into Pulse router work in `Nimbly-Technologies/ai`: a fleet-page uplink display, firmware auto-restart for broken routers, router identity logging on the ingest API, and a Terraform review. The audit-lite CI PR (#2466) stopped retrying real Maestro failures as start-up deaths. Much of the rest was investigation: PostHog notification tracing, store-sensor analysis, and Fizzy card triage.
+
+### Tasks & Changes
+
+#### Pulse fleet page: show router uplink (Ethernet / Wi-Fi %)
+- **Repo:** `Nimbly-Technologies/ai` · branch: `feat/pulse-fleet-uplink`
+- **What was done:** The admin fleet page now shows whether a Pulse router is connected via Ethernet or Wi-Fi, with the Wi-Fi signal percentage.
+- **Commits:**
+  - `9f4f172e` — commit message not in activity data (pushed to `feat/pulse-fleet-uplink`)
+- **PR:** [#1980 — feat(admin): show a Pulse router's uplink (Ethernet / Wi-Fi %) on the fleet page](https://github.com/Nimbly-Technologies/ai/pull/1980)
+
+#### Pulse firmware: restart routers whose programs stopped working
+- **Repo:** `Nimbly-Technologies/ai` · branch: not in activity data
+- **What was done:** Routers whose programs stopped working (flash errors, failed reboot) are now restarted automatically.
+- **Commits:** none in activity data
+- **PR:** [#2001 — feat(pulse-fw): restart a router whose programs stopped working (flash errors, failed reboot)](https://github.com/Nimbly-Technologies/ai/pull/2001)
+
+#### Pulse API: log router codename and real client IP
+- **Repo:** `Nimbly-Technologies/ai` · branch: not in activity data
+- **What was done:** `/raw` and `/ingest` now log each router's codename and the real client IP.
+- **Commits:** none in activity data
+- **PR:** [#1991 — feat(pulse-api): log router codename and real client IP on /raw and /ingest](https://github.com/Nimbly-Technologies/ai/pull/1991)
+
+#### Pulse Terraform: keep raw stream objects
+- **Repo:** `Nimbly-Technologies/ai` · branch: not in activity data
+- **What was done:** Reviewed the change that stops expiring raw stream objects for now.
+- **Commits:** none in activity data
+- **PR:** [#1986 — pulse(terraform): stop expiring raw stream objects for now](https://github.com/Nimbly-Technologies/ai/pull/1986)
+
+#### CI: stop retrying real Maestro failures as start-up deaths
+- **Repo:** `Nimbly-Technologies/audit-lite` · branch: not in activity data
+- **What was done:** CI no longer retries genuine Maestro test failures as if they were start-up deaths, so a real failure shows as one attempt.
+- **Commits:** none in activity data
+- **PR:** [#2466 — fix(ci): stop retrying real Maestro failures as start-up deaths](https://github.com/Nimbly-Technologies/audit-lite/pull/2466)
+
+### Meetings
+- 12:00 PM–12:30 PM · 30 min — AI Team DSM
+- 01:00 PM–02:20 PM · 80 min — Architecture Planning & Discussion
+- 04:30 PM–05:00 PM · 30 min — Fireside chat with Mohit
+- All day (no time given) — Paul on Leave
+
+### Investigation & Research
+
+#### PostHog: do submission notifications emit events? (also stuck reports, Fizzy 3017)
+- **Repo:** `audit-lite` (code); PostHog dashboard 28
+- **Question:** Does the submission notification tray send PostHog events? Why are 28 reports stuck for over 12 hours for one user? Can the app warn auditors before backgrounding or logging out while a report is unsent? Also comment on and close Fizzy card 3017 (outbox now enabled for all orgs).
+- **Outcome:** No. Tray notifications send no PostHog events when posted, skipped, or tapped. Checked `audit-lite` master at `800848866` (Dec 12). Posting happens only in `submission-notifier.ts`, including the "paused, app went to background" and `signInRequired` notices. Root cause for the 28 stuck reports is not in the session data. Card 3017 was commented on and closed.
+- **Time:** 00:58–10:53
+
+#### Store sensors: phone signal vs. clicker entries and exits (laba laba)
+- **Repo:** `Nimbly` (analysis docs under `~/Desktop/Nimbly/docs`)
+- **Question:** How much probe data exists for the laba laba store, and when are the busiest hours? How many probe requests were there 8 Dec, 10–11 WIB? Are "distinct device IDs" one phone? Are probes timestamped? Does a phone's signal change when someone enters or leaves?
+- **Outcome:** Using 40 hours of data and about 200 clicker entry and exit events:
+  - **Exits:** a nearby phone's signal changes more often than at random moments.
+  - **Entries:** nothing beyond chance.
+  - **Caveat:** around exits, signals both rise and fall, so the router detects activity at the door but cannot tell whether someone is entering or leaving.
+  - Analysis and plan docs were drafted for device linking, visitors vs. passersby, and an ML approach.
+- **Time:** 01:14–16:57
+
+#### Fizzy 3297: feature flags endpoint triage
+- **Repo:** `Nimbly`
+- **Question:** Should card 3297 stay active, given the issue has not appeared outside the mock device?
+- **Outcome:** Not reproduced in a real store setup. Commented on the card and moved it to Not Now, to be picked up again if it happens with a real router.
+- **Time:** 01:20–01:23
+
+#### Fizzy 3049: proper fix for the OTLP identity fields
+- **Repo:** `audit-lite`
+- **Question:** What is the proper fix for card 3049, which covers identity attributes in `otlp-config.ts`?
+- **Outcome:** Per the pasted review, remove the dead code: `buildSentryOtlpConfig` still sets `enduser.id` and `nimbly.organization.id`, and `deriveOtlpConfigFromSentry` still reads `userID` and organization. This session made no edits, and whether the fix has landed is not verified in this log.
+- **Time:** 01:26–02:39
+
+#### HelloClaw: are Fizzy cards 3497 and 3665 still valid?
+- **Repo:** `Nimbly` (assist-web and Hermes)
+- **Question:** Are the descriptions of cards 3497 (drain timeout) and 3665 (web session replay step labels) still factually valid? Update 3497 if not.
+- **Outcome:** 3665 is still valid and nothing has been done on it, so its description was left unchanged. Both assist-web (`lib/command-label.ts:224`) and Hermes on int (`gateway/tool_step_labels.py:783`) lack a rule for `terminal(...)` step labels. Patches 0006–0009 do not touch step labels. The 3497 explanation (drain timeout, configured to 60 s) is not recorded as a separate outcome.
+- **Time:** 02:40–10:59
+
+#### DeepSeek news 261214: reading the benchmarks and the Flash version chain
+- **Repo:** n/a (web research)
+- **Question:** How should the benchmarks in DeepSeek's 2026-12-14 news be read? What are Terminal Bench 4.1, Terminal Bench Science 0.1, SWE-sweep, OSWorld V2.1, and THU-ResearchMath? Was V4.1-Flash-1017 the last model before 1214?
+- **Outcome:** Yes, within the Flash line. The 1017 page says V4.1 Flash "has been updated to version V4.1-Flash-1214." The chain is DeepSeek-V4.1-Flash (2026-09-10, inferred from page order), then V4.1-Flash-1017, then V4.1-Flash-1214 (current). DeepSeek-V4-Pro is a separate line.
+- **Time:** 10:57–11:02
+
+### Notes
+- **Firmware restart (#2001):** scripts are ready, and the work is waiting on a release build before it can be verified on devices.
+- **Maestro retry fix (#2466):** the first run with it is tonight's 22:35 UTC nightly. If `15-validate-emoji-in-issue-comment` fails again, its log should show one attempt with no "retrying once" line.
+- **Router `PLS-78HX-QXZZ`:** shown offline in the fleet. Whether it is still powered on is not resolved in the session data.
+- **Laba laba:** analysis and plan docs are drafted but not reviewed.
+────────────────────────────────────────────────────────────────
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-15.md
+[2026-12-15 17:01:41] pushed 2026-12-15 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-15.md
+[2026-12-15 23:50:00] skip: 2026-12-15 already logged
+[2026-12-16 09:15:08] calendar-check: ok
