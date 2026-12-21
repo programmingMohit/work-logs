@@ -10998,3 +10998,50 @@ Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-
 [2026-12-17 17:01:09] pushed 2026-12-17 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-17.md
 [2026-12-17 23:50:00] skip: 2026-12-17 already logged
 [2026-12-18 09:15:11] calendar-check: ok
+
+Gathering today's activity (2026-12-18)...
+  Git commits:    0
+  GitHub events:  2
+  Calendar events:6
+  Claude sessions:1
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-12-18
+
+> +0 / -0 lines
+
+### Summary
+Worked on the assist-web agent's Stop behaviour, opening PRs #341 and #342 to make Stop end the running agent turn and stop a stopped request from being re-run. Also wrote a one-fix patch for int with an idle check before agent restarts. The day included a long pairing session (about 4h37m) and a few calendar items.
+
+### Tasks & Changes
+
+#### Make Stop end the agent turn and free the chat
+- **Repo:** `assist-web` · branch: not in activity data
+- **What was done:** Pressing Stop now ends the in-flight agent turn and frees the chat. Before this, a new message after Stop got the stopped turn's answer. A one-fix patch was applied on int, and agent restarts now check for idle agents first and skip any that are busy.
+- **Commits:** none captured in activity data
+- **PR:** [#341 — fix: make Stop stop the agent turn and free the chat](https://github.com/Nimbly-Technologies/assist-web/pull/341)
+
+#### Stop the agent from redoing a stopped request
+- **Repo:** `assist-web` · branch: not in activity data
+- **What was done:** The agent is told not to redo a request the person stopped, so a stopped request is not re-run in later turns.
+- **Commits:** none captured in activity data
+- **PR:** [#342 — fix: tell the agent not to redo a request the person stopped](https://github.com/Nimbly-Technologies/assist-web/pull/342)
+
+### Meetings
+- 11:30 AM–11:45 AM (15 min): Watch & give feedback: Echo LMS + Echo Hub
+- 12:30 PM–12:55 PM (25 min): Office setup
+- 4:00 PM–4:45 PM (45 min): Weekly Check-out
+- All day: Patrick on leave · Kennard on leave · Angelica Novia on leave
+
+### Notes
+- **Fizzy card #4482 created, not started:** "Assist: push a notification from scheduled tasks, and let them propose KB page changes for the owner to confirm", assigned to you. [Card](https://app.fizzy.do/6118580/cards/4482). PR 1 adds per-task "notify me" push notifications. PR 2 adds a KB change that the owner confirms with one click, and Confirm refuses if the page changed since the proposal.
+- **Missing data:** the activity data has no commits or repo stats, so branch names and commit hashes for #341 and #342 are not shown. Pull them from the PR heads if the log needs them.
+- **Next step:** check that the int patch holds, and confirm the idle-only restart rule is followed on the next agent restart.
+────────────────────────────────────────────────────────────────
+Generating week rollup... done.
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-18.md
+[2026-12-18 17:01:49] pushed 2026-12-18 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-18.md
+[2026-12-18 23:50:05] skip: 2026-12-18 already logged
+[2026-12-21 09:15:11] calendar-check: ok
