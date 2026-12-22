@@ -11045,3 +11045,55 @@ Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-
 [2026-12-18 17:01:49] pushed 2026-12-18 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-18.md
 [2026-12-18 23:50:05] skip: 2026-12-18 already logged
 [2026-12-21 09:15:11] calendar-check: ok
+
+Gathering today's activity (2026-12-21)...
+  Git commits:    0
+  GitHub events:  1
+  Calendar events:6
+  Claude sessions:4
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-12-21
+
+> +0 / -0 lines
+
+### Summary
+A light coding day with no commits recorded. The only GitHub activity was PR #2449 in `audit-lite`, which removes unused identity resource attributes from the OTLP observability config. Most of the day went to a code investigation of how `audit-lite` handles unsynced data during a store update, and how often the upgrade popup shows. There were also two short meetings.
+
+### Tasks & Changes
+
+#### Observability: remove unused OTLP identity attributes
+- **Repo:** `audit-lite` · branch: not recorded
+- **What was done:** Worked on PR #2449. It removes identity resource attributes from the OTLP config that were no longer used, leaving a smaller, cleaner telemetry config.
+- **Commits:**
+  - No commits recorded for this date
+- **PR:** [#2449 — refactor(observability): drop dead identity resource attributes from OTLP config](https://github.com/Nimbly-Technologies/audit-lite/pull/2449)
+
+### Meetings
+- **Watch & give feedback: Echo Report Templates:** 11:30 AM–11:45 AM (15 min)
+- **Weekly Check-in:** 01:30 PM–01:55 PM (25 min)
+- **Team leave (all day):** Patrick, Kennard, Megaswari Pradewi Dickals, Angelica Novia
+
+### Investigation & Research
+
+#### Unsynced data and the upgrade popup during a store update
+- **Repo:** `audit-lite`
+- **Question:** When a user updates to a new store release of the app, is their unsynced data deleted? Does the update popup show on every launch, or only when the user taps the banner?
+- **Outcome:**
+  - **Data is safe:** Checked against the latest `master`. A store update does not delete unsynced data, and the user can still choose to update later. This confirmed the reply drafted for the Discord thread.
+  - **Popup:** Read PR #2498 (milestone v2.19.0, head `5ab84a3`). The popup shows on every launch, and the banner is just a second way to open it. The server decides when it appears:
+    - The popup is open whenever `showIndicator` is true (`app-upgrade.tsx:318`).
+    - The app asks the server for the update status on every launch.
+    - It asks again when the app returns to the foreground, if the last answer is more than 5 minutes old (`app-upgrade-controller.tsx`, `useAppUpdateIndicatorQuery`).
+- **Time:** 13:07–13:23
+
+### Notes
+- PR #2449: the data shows activity on the PR but not whether it was opened, updated or merged. Confirm its status and get it reviewed.
+- PR #2498 (v2.19.0): the popup shows on every launch, by design on the server side. If that's too intrusive, the fix has to come from the server's `showIndicator` logic, not the client. Raise this with the PR owner before the release.
+────────────────────────────────────────────────────────────────
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-21.md
+[2026-12-21 17:01:03] pushed 2026-12-21 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-21.md
+[2026-12-21 23:50:05] skip: 2026-12-21 already logged
+[2026-12-22 09:20:33] calendar-check: ok
