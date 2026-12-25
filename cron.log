@@ -11210,3 +11210,65 @@ Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-
 [2026-12-23 17:01:00] pushed 2026-12-23 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-23.md
 [2026-12-23 23:50:01] skip: 2026-12-23 already logged
 [2026-12-24 09:15:18] calendar-check: gcalcli failed (1): google.auth.exceptions.TransportError: Unable to find the server at oauth2.googleapis.com
+
+Gathering today's activity (2026-12-24)...
+  Git commits:    2
+  GitHub events:  2
+  Calendar events:12
+  Claude sessions:4
+  Active:         10:48 am – 03:03 pm
+  Lines:          +3545 / -185
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-12-24
+
+> 10:48 am – 03:03 pm · +3545 / -185 lines · `ai` (main)
+
+### Summary
+Landed two Pulse changes in `ai`: reconnecting an offline router from the app without recalibrating, and reading device last seen and firmware from pulse-api. Also ran the antenna check for PR #2205 on the lab WR902AC v4, which passed, and posted the result on the PR. The offline test on the lab-blr router is still open because the router restarted unexpectedly.
+
+### Tasks & Changes
+
+#### Pulse: reconnect an offline router without recalibrating
+- **Repo:** `ai` · branch: `main`
+- **What was done:** An offline Pulse router can now be reconnected from the app without repeating calibration. Merge conflicts, requested changes and a failed CI check came up before the merge.
+- **Commits:**
+  - `b225a874` — feat(pulse): reconnect an offline router from the app without recalibrating (#2170)
+- **PR:** [#2170 — feat(pulse): reconnect an offline router from the app without recalibrating](https://github.com/Nimbly-Technologies/ai/pull/2170)
+
+#### Pulse: device last seen and firmware source
+- **Repo:** `ai` · branch: `main`
+- **What was done:** The API now reads Pulse device last seen and firmware values from pulse-api.
+- **Commits:**
+  - `e2d5f2df` — fix(api): read Pulse device last seen and firmware from pulse-api (#2240)
+- **PR:** [#2240 — fix(api): read Pulse device last seen and firmware from pulse-api](https://github.com/Nimbly-Technologies/ai/pull/2240)
+
+### Meetings
+- **Nimbly x Punthai: Weekly Meeting** — 02:30 PM–03:30 PM (60 min)
+- **Weekly Check-out** — 02:45 PM–03:30 PM (45 min)
+
+### Investigation & Research
+
+#### Router antenna check for PR #2205
+- **Repo:** `ai`
+- **Question:** What does [PR #2205](https://github.com/Nimbly-Technologies/ai/pull/2205) do, how does the antenna and radio hardware compare between the WR902AC and MR3020, and does the antenna check pass on a real router?
+- **Outcome:** The check passed on the lab WR902AC v4 (firmware 0.9.74). Every probe in the 10-second capture had both antennas and both clocks. Results were posted as a [PR comment](https://github.com/Nimbly-Technologies/ai/pull/2205#issuecomment-8020713499).
+- **Time:** 09:50–10:14
+
+#### Handling dev box blocker alerts from the phone
+- **Repo:** N/A (dev box and phone tooling)
+- **Question:** Can tapping a blocker notification open the relevant dev box session in Termius, so it can be unblocked from the phone?
+- **Outcome:** Tested on a phone over adb. The alert led to the session after also tapping the `dev` host, but input initially got no response, and the session data doesn't show whether that was fixed. Confirmed that `Ctrl+a` then `d` only detaches, `cs a <name>` reattaches, and `cs kill <name>` ends the session.
+- **Time:** 15:32–16:52
+
+### Notes
+- **Blocker:** The lab-blr router restarted on its own at about 16:23 IST, so the offline wait has to start over. The cause is unknown; the planned nightly restart and `pulse-selfcheck` were ruled out.
+- **Needs follow-up:** After that restart, the router's cable route came back even though its `network.lan.defaultroute` setting says it shouldn't.
+- **Next step:** Restart the offline wait on lab-blr. Handing the remaining work to the dev box was discussed, but the data doesn't confirm it happened.
+────────────────────────────────────────────────────────────────
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-24.md
+[2026-12-24 17:01:07] pushed 2026-12-24 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-24.md
+[2026-12-24 23:52:40] skip: 2026-12-24 already logged
+[2026-12-25 09:15:23] calendar-check: ok
