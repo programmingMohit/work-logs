@@ -11272,3 +11272,261 @@ Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-
 [2026-12-24 17:01:07] pushed 2026-12-24 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-24.md
 [2026-12-24 23:52:40] skip: 2026-12-24 already logged
 [2026-12-25 09:15:23] calendar-check: ok
+
+Gathering today's activity (2026-12-25)...
+  Git commits:    0
+  GitHub events:  3
+  Calendar events:13
+  Claude sessions:3
+
+Generating log with Claude... done.
+
+────────────────────────────────────────────────────────────────
+## Work Log — 2026-12-25
+
+> +0 / -0 lines
+
+### Summary
+Worked on three PRs across `ai` and `assist-web`: the Pulse offline and back-online cards on mobile Home, the new default view for the Assist conversation monitor, and the Pulse firmware image builder fix. The monitor change was merged and checked on int, while the firmware PR was closed after clean builds succeeded for both routers. Also planned a Raspberry Pi 4 Model B test router for Pulse reconnect testing.
+
+### Tasks & Changes
+
+#### Pulse offline and back-online cards on mobile Home
+- **Repo:** `ai` · branch: not recorded
+- **What was done:** PR activity on a fix that shows the Pulse offline and back-online cards on Home for every site user.
+- **Commits:** none recorded
+- **PR:** [#2246 — fix(mobile): show the Pulse offline and back-online cards on Home for every site user](https://github.com/Nimbly-Technologies/ai/pull/2246)
+
+#### Assist monitor conversation views
+- **Repo:** `assist-web` · branch: not recorded
+- **What was done:** The monitor now shows Nimblers' conversations by default, with separate Scheduled, Support and All views. The design was mocked up before the PR, then merged and checked on int.
+- **Commits:** none recorded
+- **PR:** [#424 — feat(monitor): show Nimblers' turns by default, with Scheduled, Support and All a click away](https://github.com/Nimbly-Technologies/assist-web/pull/424)
+
+#### Pulse firmware image builder fix
+- **Repo:** `ai` · branch: `fix/pulse-fw-imagebuilder-abi`
+- **What was done:** Closed the PR after clean builds succeeded for both routers, and recorded the results in the closing comment. The branch is kept so the PR can be reopened if the OpenWrt bug returns.
+- **Commits:** none recorded
+- **PR:** [#2087 — fix(pulse-firmware): patch the image builder ABI parsing so builds work again](https://github.com/Nimbly-Technologies/ai/pull/2087)
+
+### Meetings
+No timed meetings. All-day calendar entries:
+- Christmas Day holiday: Nimbly India, Indonesia and Malaysia
+- On leave: Patrick, Delinda Hirawan, Paul Uluan Valentino Simorangkir, Ryu, Ohm, Pinyo Saetia
+
+### Investigation & Research
+#### Using a Raspberry Pi as a Pulse test router
+- **Repo:** `ai`
+- **Question:** Can the Pulse firmware run on a Raspberry Pi 4 Model B for the reconnect test, and which USB Wi-Fi adapter should it use?
+- **Outcome:** The current firmware can't be flashed to a Pi because the image builder is hardwired to TP-Link boards. Wrote a plan for a reconnect-test-only setup (`docs/plan/pulse-rpi-reconnect-test-router-plan.md`). After comparing adapters, bought a ZEB-USB150WF1.
+- **Time:** 12:19–16:55 (the same session also covered closing PR #2087)
+
+### Notes
+- **Pulse firmware 0.9.8:** Not released yet, so routers are still on 0.9.74. Next steps are to re-run the release, then trial it on PLS-78HX-QXZZ first (Fizzy #4301).
+- **Pi test router:** The Wi-Fi adapter hasn't arrived yet.
+- **Fizzy #4794:** Closed after the monitor page was checked on int.
+- **Fizzy #4551 (quote):** Still needs checking on the phone and the installed Home Screen app before it can close.
+- **Fizzy #4482 (push notifications from scheduled tasks):** The first PR hasn't been started.
+────────────────────────────────────────────────────────────────
+Generating week rollup... done.
+Pushed → https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-25.md
+[2026-12-25 17:01:45] pushed 2026-12-25 -> https://github.com/programmingMohit/work-logs/blob/main/2026/12/2026-12-25.md
+[2026-12-25 23:50:03] skip: 2026-12-25 already logged
+[2026-12-28 09:16:13] calendar-check: ok
+
+Gathering today's activity (2026-12-28)...
+  Git commits:    0
+  GitHub events:  1
+  Calendar events:13
+  Claude sessions:0
+
+Generating log with Claude...
+Error: AI generation failed. Email sent.
+codex: Reading additional input from stdin...
+OpenAI Codex v0.165.0
+--------
+workdir: /
+model: gpt-5.4
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2bc6a-d981-7502-9754-8b6e05acf528
+--------
+user
+Generate a professional daily work log for 2026-12-28 based on the git and GitHub activity below.
+
+Format exactly as:
+
+## Work Log — 2026-12-28
+
+> +0 / -0 lines
+
+### Summary
+[2-3 sentences summarising the day]
+
+### Tasks & Changes
+
+#### [Task/feature name]
+- **Repo:** `repo-name` · branch: `branch-name`
+- **What was done:** [outcome-focused description]
+- **Commits:**
+  - `abc1234` — [commit message verbatim]
+  - `def5678` — [commit message verbatim]
+- **PR:** [#number — PR title](url)  ← only if PR data exists
+- **Tickets:** [FZ-123](url) · [Notion](url)  ← only if found in commit messages
+
+[Repeat the above block for each logical task]
+
+### Investigation & Research
+#### [What was being figured out]
+- **Repo:** `repo-name`
+- **Question:** [what you were trying to answer]
+- **Outcome:** [what was established — root cause, decision, conclusion]
+- **Time:** [HH:MM–HH:MM]
+
+[Repeat per Claude Code session that produced no commit]
+
+### Notes
+[in-progress items, blockers, next steps — omit entire section if nothing notable]
+
+Rules:
+- Use the branch name from repoStats for each repo
+- ALWAYS include every commit hash and commit message verbatim
+- ALWAYS include PR number, title, and URL when present (from commit pr field or githubEvents)
+- Group commits that belong to the same feature/fix into one task block
+- Extract Fizzy card refs (app.fizzy.do URLs or FZ-123 patterns) from commit messages
+- Extract Notion links (notion.so/...) from commit messages
+- Omit Tickets line entirely if no ticket refs found
+- Omit PR line entirely if no PR data
+- If calendarEvents is non-empty, add a ### Meetings section after Tasks & Changes listing each meeting with its time and duration
+- claudeSessions is AI-pairing activity: each has a title, the prompts asked, files edited, and duration
+- Use claudeSessions ONLY for the ### Investigation & Research section, and ONLY for sessions whose work is not already represented by a commit or PR above — deduplicate against filesEdited and repo
+- Reconstruct the question and the outcome from the prompt sequence; prompts are verbatim user asks, so the later ones usually reveal what was concluded
+- Skip trivial sessions (a single throwaway question, under ~3 minutes with no files edited)
+- Omit the entire ### Investigation & Research section if nothing survives that filter
+
+Activity data:
+```json
+{
+  "date": "2026-12-28",
+  "commits": [],
+  "repoStats": [],
+  "githubEvents": [
+    {
+      "type": "PullRequestEvent",
+      "repo": "Nimbly-Technologies/audit-lite",
+      "created_at": "2026-12-28T03:45:05Z",
+      "detail": {
+        "number": 2505,
+        "title": "chore(submit): remove the outbox and submission-notification release flags and the legacy submit path",
+        "url": "https://github.com/Nimbly-Technologies/audit-lite/pull/2505"
+      }
+    }
+  ],
+  "calendarEvents": [
+    {
+      "title": "Delinda Hirawan on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Paul Uluan Valentino Simorangkir on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Ohm on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Pinyo Saetia on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Azza on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Zahra Asma Annisa on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Gabe Dhiar Simorangkir on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Mohit Chakraborty on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Rio on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Ben Sarmiento on Leave",
+      "start": "",
+      "end": "",
+      "duration": null
+    },
+    {
+      "title": "Watch & give feedback: Echo Product Updates",
+      "start": "12:00 PM",
+      "end": "12:15 PM",
+      "duration": "15 min"
+    },
+    {
+      "title": "Weekly Check-in",
+      "start": "01:30 PM",
+      "end": "01:55 PM",
+      "duration": "25 min"
+    },
+    {
+      "title": "Fireside chat with Mohit",
+      "start": "04:30 PM",
+      "end": "05:00 PM",
+      "duration": "30 min"
+    }
+  ],
+  "claudeSessions": []
+}
+```
+warning: Model metadata for `gpt-5.4` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.
+2026-12-28T11:31:52.949293Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 401 Unauthorized, url: wss://api.openai.com/v1/responses
+2026-12-28T11:31:53.307257Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 401 Unauthorized, url: wss://api.openai.com/v1/responses
+2026-12-28T11:31:53.977409Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 401 Unauthorized, url: wss://api.openai.com/v1/responses
+ERROR: Reconnecting... 2/5
+2026-12-28T11:31:54.837539Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 401 Unauthorized, url: wss://api.openai.com/v1/responses
+ERROR: Reconnecting... 3/5
+2026-12-28T11:31:55.926966Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 401 Unauthorized, url: wss://api.openai.com/v1/responses
+ERROR: Reconnecting... 4/5
+2026-12-28T11:31:57.751049Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 401 Unauthorized, url: wss://api.openai.com/v1/responses
+ERROR: Reconnecting... 5/5
+2026-12-28T11:32:01.421594Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 401 Unauthorized, url: wss://api.openai.com/v1/responses
+warning: Falling back from WebSockets to HTTPS transport. unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: wss://api.openai.com/v1/responses, cf-ray: a7103df50c09570c-MAA
+ERROR: Reconnecting... 1/5
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+ERROR: unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: https://api.openai.com/v1/responses, cf-ray: a7103e2d780c0d93-MAA, request id: req_22877ab5565c41dcab1afa0679d7810e
+ERROR: unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: https://api.openai.com/v1/responses, cf-ray: a7103e2d780c0d93-MAA, request id: req_22877ab5565c41dcab1afa0679d7810e
+claude: spawnSync claude ETIMEDOUT
+[2026-12-28 17:18:58] FAIL (1): ERROR: unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: https://api.openai.com/v1/responses, cf-ray: a7103e2d780c0d93-MAA, request id: req_22877ab5565c41dcab1afa0679d7810e
